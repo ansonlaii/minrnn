@@ -1,0 +1,27 @@
+[project]
+name = "minrnn"
+version = "0.1.0"
+description = "adding linearized attention to minrnn"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    "numpy>=2.5.3",
+    "torch>=2.14.0",
+]
+
+[project.scripts]
+minrnn = "minrnn:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.14.0"]
+build-backend = "uv_build"
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cu132", marker = "sys_platform == 'linux'" },
+]
